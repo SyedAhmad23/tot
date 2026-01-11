@@ -1,26 +1,104 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* TOT Brand Colors */
+  --tot-blue: #1a4f8b;
+  --tot-blue-dark: #0f3460;
+  --tot-blue-light: #2563eb;
+  --tot-yellow: #f7c948;
+  --tot-yellow-light: #fbd85d;
+  --tot-yellow-dark: #e5b52c;
+  --tot-white: #ffffff;
+  --tot-black: #0a0a0a;
+
+  /* Background colors */
+  --background: #0a0a0a;
+  --foreground: #ffffff;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-tot-blue: var(--tot-blue);
+  --color-tot-blue-dark: var(--tot-blue-dark);
+  --color-tot-blue-light: var(--tot-blue-light);
+  --color-tot-yellow: var(--tot-yellow);
+  --color-tot-yellow-light: var(--tot-yellow-light);
+  --color-tot-yellow-dark: var(--tot-yellow-dark);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--tot-blue-dark);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--tot-yellow);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--tot-yellow-light);
+}
+
+/* Selection styling */
+::selection {
+  background: var(--tot-yellow);
+  color: var(--tot-blue-dark);
+}
+
+/* Focus styles */
+*:focus-visible {
+  outline: 2px solid var(--tot-yellow);
+  outline-offset: 2px;
+}
+
+/* Smooth transitions for links */
+a {
+  transition: color 0.2s ease;
+}
+
+/* Hide scrollbar utility */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Line clamp utilities */
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.line-clamp-3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
